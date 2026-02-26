@@ -1,0 +1,86 @@
+---
+import { getCollection } from 'astro:content';
+import MainLayout from '../../layouts/MainLayout.astro';
+import LeadForm from '../../components/LeadForm.astro';
+
+// 1. Указываем Astro, какие страницы нужно сгенерировать
+export async function getStaticPaths() {
+  const courses = await getCollection('courses');
+  return courses.map(course => ({
+    params: { slug: course.slug },
+    props: { course },
+  }));
+}
+
+// 2. Получаем данные текущего курса
+const { course } = Astro.props;
+const { Content } = await course.render(); // Это превратит Markdown в HTML
+const { title, description, duration, format, nextStart, price, tags, installment } = course.data;
+---
+
+<MainLayout title={`${title} | Курсы centr.D17`} description={description}>
+  
+  <section class="bg-slate-900 text-white py-20 md:py-32 relative overflow-hidden">
+    <div class="absolute inset-0 bg-blue-600/10"></div>
+    <div class="absolute top-0 right-0 -translate-y-12 translate-x-1/3 w-[800px] h-[800px] bg-blue-600/20 blur-[120px] rounded-full pointer-events-none"></div>
+    
+    <div class="container mx-auto px-4 max-w-5xl relative z-10">
+      
+      <div class="flex gap-2 mb-8">
+        {tags.map((tag: string) => (
+          <span class="bg-blue-600/80 text-white text-xs font-bold px-3 py-1.5 rounded-md uppercase tracking-wider">
+            {tag}
+          </span>
+        ))}
+      </div>
+      
+      <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight tracking-tight">{title}</h1>
+      <p class="text-xl text-slate-300 max-w-3xl mb-12 leading-relaxed font-light">{description}</p>
+      
+      <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 md:p-10 flex flex-col md:flex-row gap-8 justify-between items-center max-w-5xl shadow-2xl">
+        
+        <div class="flex flex-wrap gap-8 md:gap-12 w-full md:w-auto">
+          <div>
+            <p class="text-slate-400 text-sm font-semibold mb-1.5 uppercase tracking-wider">Длительность</p>
+            <p class="text-2xl font-bold">{duration}</p>
+          </div>
+          <div>
+            <p class="text-slate-400 text-sm font-semibold mb-1.5 uppercase tracking-wider">Формат</p>
+            <p class="text-2xl font-bold">{format}</p>
+          </div>
+          <div>
+            <p class="text-slate-400 text-sm font-semibold mb-1.5 uppercase tracking-wider">Старт группы</p>
+            <p class="text-2xl font-bold text-emerald-400">{nextStart}</p>
+          </div>
+        </div>
+        
+        <div class="w-full md:w-px h-px md:h-20 bg-white/20"></div>
+        
+        <div class="flex flex-col sm:flex-row gap-6 items-center w-full md:w-auto justify-between">
+          <div>
+            <p class="text-slate-400 text-sm font-semibold mb-1.5 uppercase tracking-wider">Стоимость</p>
+            <div class="flex items-baseline gap-2">
+              <p class="text-4xl font-extrabold text-blue-400">{price} <span class="text-xl font-medium">BYN</span></p>
+            </div>
+            {installment && <p class="text-sm text-emerald-400 mt-1">✓ Возможна рассрочка</p>}
+          </div>
+          <a href="#lead-magnet" class="w-full sm:w-auto text-center bg-blue-600 hover:bg-blue-500 text-white px-8 py-4 rounded-xl font-bold text-lg transition-colors shadow-lg shadow-blue-900/50 hover:-translate-y-1">
+            Записаться
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24 bg-white">
+    <div class="container mx-auto px-4 max-w-4xl">
+      <div class="text-slate-800 text-lg leading-relaxed space-y-6">
+        <Content />
+      </div>
+    </div>
+  </section>
+
+  <LeadForm />
+
+</MainLayout>

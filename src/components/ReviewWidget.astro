@@ -1,0 +1,85 @@
+---
+// src/components/ReviewWidget.astro
+
+// Массив отзывов, основанный на реальных данных аудита репутации
+const reviews = [
+  {
+    author: "Максим В.",
+    avatar: "М",
+    text: "Пришел абсолютным новичком, ушел с готовым проектом кухни. Качество преподавания на высшем уровне. Отдельное спасибо за помощь с установкой БАЗИСа и настройкой баз фурнитуры!",
+    date: "Февраль 2026",
+    rating: 5
+  },
+  {
+    author: "Елена С.",
+    avatar: "Е",
+    text: "Проходила онлайн-курс. Боялась, что дистанционно будет сложно, но формат очень комфортный. Никто не обделен вниманием, а записи занятий остаются навсегда. Рекомендую!",
+    date: "Январь 2026",
+    rating: 5
+  },
+  {
+    author: "Александр Д.",
+    avatar: "А",
+    text: "Идеальная подача материала, без лишней воды. Быстро подготовили к работе на производстве. Очень подробные методические материалы и мощная поддержка от преподавателей.",
+    date: "Ноябрь 2025",
+    rating: 5
+  }
+];
+---
+
+<section class="py-20 md:py-32 bg-slate-50 relative overflow-hidden">
+  <div class="container mx-auto px-4 max-w-7xl relative z-10">
+    
+    <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+      <div class="max-w-2xl">
+        <span class="text-blue-600 font-bold tracking-wider uppercase text-sm mb-2 block">Отзывы выпускников</span>
+        <h2 class="text-3xl md:text-5xl font-bold text-slate-900 mb-4 tracking-tight">Репутация, которой мы гордимся</h2>
+        <p class="text-lg text-slate-600">Студенты высоко оценивают качество нашего преподавания и сервисную поддержку.</p>
+      </div>
+      
+      <a href="https://yandex.ru/maps/org/centr_d17/125076186998/" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-all hover:border-blue-200">
+        <div class="w-12 h-12 bg-[#FFCC00] rounded-full flex items-center justify-center flex-shrink-0 text-red-600 font-bold text-xl">
+          Я
+        </div>
+        <div>
+          <div class="flex items-center gap-1 mb-1">
+            <span class="text-2xl font-extrabold text-slate-900 leading-none">5.0</span>
+            <div class="flex text-[#FFCC00]">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            </div>
+          </div>
+          <p class="text-sm font-medium text-slate-600">98+ отзывов на Яндекс Картах</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      {reviews.map((review) => (
+        <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 flex flex-col h-full hover:-translate-y-1 transition-transform duration-300">
+          <div class="flex text-[#FFCC00] mb-4">
+            {[...Array(review.rating)].map(() => (
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            ))}
+          </div>
+          <p class="text-slate-700 leading-relaxed mb-8 flex-grow">
+            "{review.text}"
+          </p>
+          <div class="flex items-center gap-4 mt-auto">
+            <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-lg">
+              {review.avatar}
+            </div>
+            <div>
+              <p class="font-bold text-slate-900">{review.author}</p>
+              <p class="text-sm text-slate-500">{review.date}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>

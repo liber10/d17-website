@@ -1,0 +1,29 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import CourseCard from '../../components/CourseCard.astro';
+import { getCollection } from 'astro:content';
+
+const allCourses = await getCollection('courses');
+---
+
+<MainLayout title="Каталог курсов | БАЗИС-Мебельщик и Дизайн | centr.D17">
+  <section class="py-20 md:py-32 bg-slate-50 min-h-screen">
+    <div class="container mx-auto px-4 max-w-7xl">
+      
+      <div class="text-center mb-16">
+        <span class="text-blue-600 font-bold tracking-wider uppercase text-sm mb-2 block">Программы обучения</span>
+        <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 tracking-tight">Выберите свое направление</h1>
+        <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+          Практические курсы для конструкторов, технологов и дизайнеров мебели. Открытые цены и честные условия.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {allCourses.map((course) => (
+          <CourseCard course={course} />
+        ))}
+      </div>
+
+    </div>
+  </section>
+</MainLayout>

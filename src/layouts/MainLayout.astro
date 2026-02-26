@@ -1,0 +1,57 @@
+---
+interface Props {
+	title: string;
+	description?: string;
+}
+
+// Задаем дефолтное описание для SEO, если оно не передано на конкретной странице
+const { 
+    title, 
+    description = "Официальный сайт учебного центра centr.D17. Практические курсы по БАЗИС-Мебельщик, конструированию и дизайну мебели в онлайне и офлайне." 
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>{title} | centr.D17</title>
+		<meta name="description" content={description} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	</head>
+	<body class="bg-slate-50 text-slate-900 font-sans antialiased flex flex-col min-h-screen">
+		
+        <header class="bg-white shadow-sm sticky top-0 z-50">
+			<div class="container mx-auto px-4 h-16 flex items-center justify-between">
+				<a href="/" class="text-2xl font-bold text-blue-900 tracking-tight">centr.D17</a>
+				<nav class="hidden md:flex gap-6 font-medium text-slate-600">
+					<a href="/courses" class="hover:text-blue-600 transition-colors">Курсы</a>
+					<a href="/pricing" class="hover:text-blue-600 transition-colors">Цены</a>
+					<a href="/portfolio" class="hover:text-blue-600 transition-colors">Портфолио</a>
+                    <a href="/faq" class="hover:text-blue-600 transition-colors">FAQ</a>
+				</nav>
+                <a href="/#lead-magnet" class="bg-blue-600 text-white px-5 py-2 rounded-md font-medium hover:bg-blue-700 transition-colors">
+                    Связаться
+                </a>
+			</div>
+		</header>
+
+        <main class="flex-grow">
+			<slot />
+		</main>
+
+        <footer class="bg-slate-900 text-slate-300 py-8 mt-auto">
+			<div class="container mx-auto px-4 text-center md:text-left flex flex-col md:flex-row justify-between items-center">
+				<div class="mb-4 md:mb-0">
+					<p class="font-bold text-white text-lg mb-1">ООО «Центр-Д17»</p>
+					<p class="text-sm">УНП 193937325</p>
+				</div>
+				<div class="text-sm">
+					<p>📍 г. Минск, ул. Кузьмы Минина, 23</p>
+					<p>📞 +375 29 207-86-08</p>
+				</div>
+			</div>
+		</footer>
+	</body>
+</html>

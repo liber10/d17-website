@@ -1,0 +1,82 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout title="База знаний и FAQ | centr.D17">
+  
+  <section class="py-20 md:py-32 bg-slate-50 min-h-screen">
+    <div class="container mx-auto px-4 max-w-3xl">
+      
+      <div class="text-center mb-16">
+        <span class="text-blue-600 font-bold tracking-wider uppercase text-sm mb-2 block">Поддержка студентов</span>
+        <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">База знаний (FAQ)</h1>
+        <p class="text-lg text-slate-600">
+          Собрали ответы на самые частые вопросы об установке ПО, системных требованиях и процессе обучения.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        
+        <details class="group bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow [&_summary::-webkit-details-marker]:hidden" open>
+          <summary class="flex items-center justify-between cursor-pointer p-6 font-bold text-lg text-slate-900 select-none">
+            Помогаете ли вы с установкой БАЗИС-Мебельщик?
+            <span class="ml-4 transition-transform duration-300 group-open:rotate-180 text-blue-600 flex-shrink-0">
+              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+            </span>
+          </summary>
+          <div class="p-6 pt-0 text-slate-600 leading-relaxed border-t border-slate-50 mt-2">
+            Да, мы обеспечиваем полную сервисную поддержку. Наша команда поможет вам с установкой актуальной версии ПО и первичной настройкой среды до начала занятий, чтобы вы могли сфокусироваться исключительно на обучении и практике.
+          </div>
+        </details>
+
+        <details class="group bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex items-center justify-between cursor-pointer p-6 font-bold text-lg text-slate-900 select-none">
+            Какие системные требования для комфортной работы?
+            <span class="ml-4 transition-transform duration-300 group-open:rotate-180 text-blue-600 flex-shrink-0">
+              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+            </span>
+          </summary>
+          <div class="p-6 pt-0 text-slate-600 leading-relaxed border-t border-slate-50 mt-2">
+            Для стабильной работы в CAD-системах мы рекомендуем компьютер на базе Windows (10/11) с процессором не ниже Intel Core i5 / AMD Ryzen 5, оперативной памятью от 8 ГБ (рекомендуется 16 ГБ) и наличием дискретной видеокарты. Наличие SSD-накопителя значительно ускорит работу библиотек.
+          </div>
+        </details>
+
+        <details class="group bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex items-center justify-between cursor-pointer p-6 font-bold text-lg text-slate-900 select-none">
+            Остаются ли у меня материалы после окончания курса?
+            <span class="ml-4 transition-transform duration-300 group-open:rotate-180 text-blue-600 flex-shrink-0">
+              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+            </span>
+          </summary>
+          <div class="p-6 pt-0 text-slate-600 leading-relaxed border-t border-slate-50 mt-2">
+            Абсолютно. После выпуска у вас остается бессрочный доступ к видеозаписям занятий, подробным методическим материалам, а также к собранным базам фурнитуры и фрагментов. Вы всегда сможете освежить знания перед новым сложным проектом.
+          </div>
+        </details>
+
+        <details class="group bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex items-center justify-between cursor-pointer p-6 font-bold text-lg text-slate-900 select-none">
+            Как происходит выдача сертификата?
+            <span class="ml-4 transition-transform duration-300 group-open:rotate-180 text-blue-600 flex-shrink-0">
+              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+            </span>
+          </summary>
+          <div class="p-6 pt-0 text-slate-600 leading-relaxed border-t border-slate-50 mt-2">
+            Сертификат выдается после успешной защиты финального практического проекта. Документ подтверждает вашу квалификацию и высоко ценится работодателями в мебельной отрасли, так как D17 является официальным образовательным партнером экосистемы БАЗИС.
+          </div>
+        </details>
+
+      </div>
+
+      <div class="mt-12 bg-blue-50 rounded-2xl p-8 text-center border border-blue-100">
+        <h3 class="text-xl font-bold text-slate-900 mb-3">Остались вопросы?</h3>
+        <p class="text-slate-600 mb-6">Свяжитесь с нами напрямую в Telegram или по телефону — мы с радостью проконсультируем вас.</p>
+        <a href="tel:+375292078608" class="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-700 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+          +375 29 207-86-08
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+</MainLayout>

@@ -1,0 +1,41 @@
+---
+// src/components/VideoPlayer.astro
+interface Props {
+  videoId: string; // ID видео с YouTube (например, 'dQw4w9WgXcQ')
+  title?: string;  // Название видео
+}
+
+const { videoId, title = "Обучающее видео centr.D17" } = Astro.props;
+---
+
+<div class="w-full max-w-4xl mx-auto rounded-3xl overflow-hidden shadow-2xl border border-slate-200/50 bg-slate-900 group transition-all duration-300 hover:shadow-blue-900/20 hover:border-slate-300">
+  
+  <div class="relative w-full aspect-video bg-slate-800 flex items-center justify-center">
+    <div class="absolute inset-0 flex items-center justify-center text-slate-600 z-0">
+      <svg class="w-10 h-10 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+    </div>
+    
+    <iframe
+      class="absolute top-0 left-0 w-full h-full z-10"
+      src={`https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1`}
+      title={title}
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen
+    ></iframe>
+  </div>
+  
+  <div class="bg-slate-900 px-6 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between border-t border-slate-800 gap-3">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-full bg-red-600 flex items-center justify-center text-white flex-shrink-0 shadow-lg shadow-red-600/30">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+      </div>
+      <span class="text-slate-200 font-medium text-sm line-clamp-1">{title}</span>
+    </div>
+    
+    <a href={`https://www.youtube.com/watch?v=${videoId}`} target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-blue-300 text-sm font-medium transition-colors whitespace-nowrap">
+      Смотреть на YouTube →
+    </a>
+  </div>
+
+</div>

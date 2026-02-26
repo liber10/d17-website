@@ -1,0 +1,59 @@
+---
+const { course } = Astro.props;
+const { title, description, duration, format, nextStart, price, installment, tags } = course.data;
+---
+
+<article class="group relative bg-white rounded-3xl shadow-sm hover:shadow-2xl border border-slate-200/60 overflow-hidden transition-all duration-500 hover:-translate-y-2 flex flex-col h-full">
+  
+  <div class="relative h-56 w-full bg-slate-100 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-blue-900 to-slate-800 group-hover:scale-105 transition-transform duration-700"></div>
+    
+    
+    <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md text-slate-900 text-xs font-bold px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1.5">
+      <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+      Старт: {nextStart}
+    </div>
+    
+    <div class="absolute bottom-4 left-4 flex gap-2">
+      {tags.map((tag: string) => (
+        <span class="bg-blue-600/80 backdrop-blur-md text-white text-xs font-semibold px-2.5 py-1 rounded-md border border-blue-400/30">
+          {tag}
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <div class="p-6 md:p-8 flex flex-col flex-grow">
+    <div class="flex items-center gap-4 text-sm text-slate-500 font-medium mb-3">
+      <div class="flex items-center gap-1">
+        <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        {duration}
+      </div>
+      <div class="flex items-center gap-1">
+        <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+        {format}
+      </div>
+    </div>
+
+    <h3 class="text-2xl font-bold text-slate-900 mb-2 leading-tight group-hover:text-blue-600 transition-colors">
+      {title}
+    </h3>
+    <p class="text-slate-600 mb-6 line-clamp-2">
+      {description}
+    </p>
+
+    <div class="mt-auto pt-6 border-t border-slate-100 flex items-end justify-between">
+      <div>
+        <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold mb-1">Стоимость</p>
+        <div class="flex items-baseline gap-2">
+          <span class="text-3xl font-extrabold text-slate-900">{price} BYN</span>
+        </div>
+        {installment && <p class="text-sm text-emerald-600 font-medium mt-1">✓ Доступна рассрочка</p>}
+      </div>
+      
+      <a href={`/courses/${course.slug}`} class="w-12 h-12 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
+        <svg class="w-5 h-5 -rotate-45 group-hover:rotate-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+      </a>
+    </div>
+  </div>
+</article>
